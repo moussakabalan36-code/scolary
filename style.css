@@ -1,0 +1,1555 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Aref+Ruqaa:wght@400;700&display=swap');
+
+/* =====================================================================
+   SCOLARY — INK WORLD  ·  عالم الحبر
+   لوحة حبر وورق هادئة تعيش خلف دراستك. مصمّمة لساعات طويلة بلا إجهاد:
+   • ورق «واشي» دافئ نهاراً، وحبر ليلي أزرق داكن ليلاً (تلقائي حسب الجهاز)
+   • نص بلون فحم لا أسود صرف، وسطوع منخفض، وتباين مريح
+   • كل الحركة بطيئة، ولا شيء يومض أبداً
+
+   مفاجآت داخله:
+   ١  شمس/قمر صغير يعبر السماء خلال ٢٥ دقيقة دراسة، ثم يغيب في استراحة ٥ دقائق
+   ٢  لكل صفحة وأداة «جوّ» خاص: السماء والجبال والضباب تغيّر ألوانها بنعومة
+   ٣  افتتاحية: قطرة حبر تسقط على الورق ثم تتفتّح الصفحة من مكان سقوطها
+   ٤  شعار الدائرة اليابانية (إنسو) يرسم نفسه، ويكتمل عندما تلمسه
+   ٥  القائمة تُظلَّل بضربة فرشاة تمرّ على العنصر
+   ٦  البطاقات المرجعية تنفرد مثل لفافة معلّقة بقضيبين
+   ٧  ختم أحمر يُطبع على الإجابة الصحيحة
+   ٨  الردود «تُرسم» على الورق ولا تظهر دفعة واحدة
+   ٩  عند الكتابة يدخل الموقع في «همس»: القائمة تخفت ويهدأ كل شيء
+   ١٠ عند لمس بطاقة أداة تتفتّح بالحبر وتغيم البقية كأنها وراء الضباب
+   ١١ في الليل تظهر نجوم تتلألأ ببطء شديد
+   ١٢ دائرة تنفّس صغيرة في الزاوية تتسع وتضيق لتنظّم نَفَسك
+   ===================================================================== */
+
+/* =====================================================
+   ١) الألوان
+   ===================================================== */
+
+:root {
+    color-scheme: light;
+
+    --paper-0: #ECE7DA;
+    --glass: rgba(250, 247, 239, 0.88);
+    --glass-strong: rgba(252, 250, 244, 0.97);
+    --solid: #FBF8F0;
+    --solid-2: #EFEADD;
+
+    --text: #22221F;
+    --muted: #55534B;
+    --faint: #6F6C62;
+    --ink: #22221F;
+
+    --line: rgba(34, 34, 31, 0.18);
+    --line-strong: rgba(34, 34, 31, 0.38);
+    --wash: rgba(34, 34, 31, 0.08);
+
+    --accent: #3F5B45;
+    --accent-soft: rgba(75, 102, 80, 0.12);
+    --seal: #A83E32;
+    --seal-soft: rgba(168, 62, 50, 0.12);
+    --gold: #C2A25A;
+
+    --btn-bg: #2F322F;
+    --btn-fg: #F5F1E6;
+    --btn-hover: #474B47;
+
+    --ok: #4F8A62;
+    --warn: #B8873A;
+    --err: #B5483B;
+    --info: #4F7C94;
+
+    --mtn-far: rgba(86, 98, 92, 0.15);
+    --mtn-near: rgba(70, 82, 76, 0.22);
+    --mist: rgba(255, 252, 244, 0.55);
+    --rod: linear-gradient(180deg, #6A5444, #3E2F25);
+
+    --grain: 0.07;
+    --grain-blend: multiply;
+    --star-on: 0;
+    --star: 232 230 220;
+
+    --amber-a: #EBE3D0; --amber-b: #F2DFC4; --amber-o: #DE9F68;
+    --sage-a:  #E2E7DB; --sage-b:  #ECE7D2; --sage-o:  #C9B873;
+    --mist-a:  #DEE6E7; --mist-b:  #E9E6D9; --mist-o:  #9DB8C4;
+    --dusk-a:  #E5DFE5; --dusk-b:  #F0DFD5; --dusk-o:  #C7A0B2;
+    --slate-a: #E0E2E0; --slate-b: #EAE6DB; --slate-o: #B7BCBD;
+
+    --shadow: 0 1px 2px rgba(50, 45, 35, 0.06), 0 12px 30px rgba(50, 45, 35, 0.09);
+
+    --font: "Inter", "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
+    --read: "Literata", "IBM Plex Sans Arabic", "Noto Naskh Arabic", Georgia, serif;
+    --display: "Fraunces", "Aref Ruqaa", "Amiri", Georgia, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+
+        --paper-0: #14171A;
+        --glass: rgba(30, 34, 38, 0.74);
+        --glass-strong: rgba(36, 41, 46, 0.92);
+        --solid: #1C2024;
+        --solid-2: #232830;
+
+        --text: #DAD7CC;
+        --muted: #A09E94;
+        --faint: #747268;
+        --ink: #DAD7CC;
+
+        --line: rgba(218, 215, 204, 0.12);
+        --line-strong: rgba(218, 215, 204, 0.23);
+        --wash: rgba(218, 215, 204, 0.07);
+
+        --accent: #9DBB9F;
+        --accent-soft: rgba(157, 187, 159, 0.14);
+        --seal: #D8695B;
+        --seal-soft: rgba(216, 105, 91, 0.15);
+        --gold: #CDB06A;
+
+        --btn-bg: #D6D2C5;
+        --btn-fg: #16191C;
+        --btn-hover: #E6E2D6;
+
+        --ok: #7CC59A;
+        --warn: #E0B766;
+        --err: #E58A82;
+        --info: #86B8D3;
+
+        --mtn-far: rgba(150, 165, 180, 0.09);
+        --mtn-near: rgba(130, 148, 165, 0.15);
+        --mist: rgba(190, 200, 210, 0.06);
+        --rod: linear-gradient(180deg, #8A7A68, #5A4C3E);
+
+        --grain: 0.09;
+        --grain-blend: soft-light;
+        --star-on: 1;
+
+        --amber-a: #1A1B1D; --amber-b: #2A2220; --amber-o: #D9A56E;
+        --sage-a:  #151B19; --sage-b:  #1F2623; --sage-o:  #CFC58A;
+        --mist-a:  #131A1E; --mist-b:  #1D262B; --mist-o:  #A9C3CF;
+        --dusk-a:  #17161C; --dusk-b:  #251E24; --dusk-o:  #C9A9BC;
+        --slate-a: #15181A; --slate-b: #1F2224; --slate-o: #BEC3C5;
+
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 38px rgba(0, 0, 0, 0.36);
+    }
+}
+
+/* خصائص مسجّلة: تسمح بتحريك الألوان والأطوال والزوايا داخل CSS */
+@property --sky-a  { syntax: "<color>"; inherits: true;  initial-value: #EBE3D0; }
+@property --sky-b  { syntax: "<color>"; inherits: true;  initial-value: #F2DFC4; }
+@property --orb    { syntax: "<color>"; inherits: true;  initial-value: #DE9F68; }
+@property --ox     { syntax: "<percentage>"; inherits: false; initial-value: 10%; }
+@property --oy     { syntax: "<percentage>"; inherits: false; initial-value: 34%; }
+@property --oa     { syntax: "<number>"; inherits: false; initial-value: 0.95; }
+@property --sa     { syntax: "<number>"; inherits: false; initial-value: 0.7; }
+@property --bloom  { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --feather{ syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --dy     { syntax: "<percentage>"; inherits: false; initial-value: -10%; }
+@property --r      { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --ta     { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --sweep  { syntax: "<angle>"; inherits: false; initial-value: 318deg; }
+@property --bl     { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+/* =====================================================
+   ٢) الأساس
+   ===================================================== */
+
+html { scroll-behavior: smooth; }
+
+.stApp {
+    isolation: isolate;
+    background: var(--paper-0);
+    color: var(--text);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+
+    --sky-a: var(--amber-a);
+    --sky-b: var(--amber-b);
+    --orb: var(--amber-o);
+    transition: --sky-a 2.2s ease, --sky-b 2.2s ease, --orb 2.2s ease;
+}
+
+.stApp, .stApp * { font-family: var(--font); }
+
+.stApp [data-testid="stIconMaterial"] {
+    font-family: "Material Symbols Rounded", "Material Symbols Outlined" !important;
+}
+
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stHeader"],
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] > div { background: transparent !important; }
+
+[data-testid="stSidebar"] { border: none !important; }
+
+#MainMenu, footer,
+[data-testid="stMainMenu"],
+[data-testid="stToolbarActions"],
+[data-testid="stAppDeployButton"],
+[data-testid="stDecoration"] { display: none !important; }
+
+[data-testid="stMainBlockContainer"] {
+    max-width: 1040px;
+    padding-top: 2.6rem;
+    padding-bottom: 6rem;
+}
+
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6 {
+    color: var(--text);
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+.stApp p, .stApp li, .stApp label { color: var(--text); line-height: 1.8; }
+.stApp small, .stApp [data-testid="stCaptionContainer"] p { color: var(--muted); }
+.stApp [data-testid="stWidgetLabel"] p { color: var(--muted); font-weight: 500; }
+
+.stApp a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.stApp a:hover { color: var(--text); }
+.stApp code { padding: 0.1rem 0.4rem; color: var(--accent); background: var(--solid-2); border-radius: 6px; }
+
+::selection { background: color-mix(in srgb, var(--seal) 26%, transparent); color: var(--text); }
+
+.stApp [data-testid="stHeader"] :is(button, svg, span) { color: var(--text); fill: var(--text); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--faint); }
+
+.stApp button:focus-visible,
+.stApp [role="radio"]:focus-visible,
+.stApp input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* =====================================================
+   ٣) الأجواء: كل صفحة وأداة لها سماء خاصة
+   ===================================================== */
+
+.stApp:has(:is(.st-key-nav_documents, .st-key-nav_progress) button[data-testid="stBaseButton-primary"]),
+.stApp:has(:is(.tool-title.chat, .tool-title.map)) {
+    --sky-a: var(--sage-a); --sky-b: var(--sage-b); --orb: var(--sage-o);
+}
+
+.stApp:has(.st-key-nav_explore button[data-testid="stBaseButton-primary"]),
+.stApp:has(:is(.tool-title.cards, .tool-title.talk)) {
+    --sky-a: var(--mist-a); --sky-b: var(--mist-b); --orb: var(--mist-o);
+}
+
+.stApp:has(.st-key-nav_history button[data-testid="stBaseButton-primary"]),
+.stApp:has(:is(.tool-title.video, .tool-title.summary)) {
+    --sky-a: var(--dusk-a); --sky-b: var(--dusk-b); --orb: var(--dusk-o);
+}
+
+.stApp:has(.st-key-nav_settings button[data-testid="stBaseButton-primary"]),
+.stApp:has(.tool-title.export) {
+    --sky-a: var(--slate-a); --sky-b: var(--slate-b); --orb: var(--slate-o);
+}
+
+.stApp:has(:is(.tool-title.quiz, .tool-title.plan)) {
+    --sky-a: var(--amber-a); --sky-b: var(--amber-b); --orb: var(--amber-o);
+}
+
+/* السماء + الشمس/القمر (٢٥ دقيقة دراسة ثم ٥ دقائق راحة) + النجوم ليلاً */
+.stApp::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at var(--ox) var(--oy), color-mix(in srgb, var(--orb) calc(var(--oa) * 100%), transparent) 0 5.2vmin, transparent 6.8vmin),
+        radial-gradient(circle at var(--ox) var(--oy), color-mix(in srgb, var(--orb) calc(var(--oa) * 36%), transparent), transparent 26vmin),
+        radial-gradient(circle at 18% 22%, rgb(var(--star) / calc(var(--sa) * var(--star-on))) 0 1px, transparent 1.7px) 0 0 / 230px 190px,
+        radial-gradient(circle at 63% 71%, rgb(var(--star) / calc(var(--sa) * var(--star-on))) 0 1.2px, transparent 1.9px) 0 0 / 310px 260px,
+        radial-gradient(circle at 41% 38%, rgb(var(--star) / calc(var(--sa) * var(--star-on) * 0.8)) 0 0.9px, transparent 1.5px) 0 0 / 170px 150px,
+        linear-gradient(to bottom, var(--sky-a), var(--sky-b) 75%);
+    animation: orbPath 1800s linear infinite, twinkle 9s ease-in-out infinite alternate;
+}
+
+/* جبال بعيدة */
+[data-testid="stAppViewContainer"]::before {
+    content: "";
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 200%;
+    height: 54vh;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to top, var(--mtn-far), color-mix(in srgb, var(--mtn-far) 35%, transparent));
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'><path d='M0 400 V235 C60 222 110 185 170 158 C220 136 262 150 312 122 C372 88 412 62 472 96 C522 124 562 188 622 170 C692 149 732 92 792 72 C852 54 902 100 962 150 C1012 190 1062 214 1122 202 C1160 195 1184 226 1200 235 V400 Z' fill='black'/></svg>") bottom left / 50% 100% repeat-x;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'><path d='M0 400 V235 C60 222 110 185 170 158 C220 136 262 150 312 122 C372 88 412 62 472 96 C522 124 562 188 622 170 C692 149 732 92 792 72 C852 54 902 100 962 150 C1012 190 1062 214 1122 202 C1160 195 1184 226 1200 235 V400 Z' fill='black'/></svg>") bottom left / 50% 100% repeat-x;
+    animation: drift 340s linear infinite;
+}
+
+/* جبال قريبة */
+[data-testid="stAppViewContainer"]::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 200%;
+    height: 34vh;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to top, var(--mtn-near), color-mix(in srgb, var(--mtn-near) 40%, transparent));
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'><path d='M0 400 V210 C80 190 140 120 220 110 C300 100 340 170 420 175 C500 180 540 120 620 95 C700 70 760 110 830 150 C900 190 960 205 1030 170 C1100 135 1150 150 1200 210 V400 Z' fill='black'/></svg>") bottom left / 50% 100% repeat-x;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'><path d='M0 400 V210 C80 190 140 120 220 110 C300 100 340 170 420 175 C500 180 540 120 620 95 C700 70 760 110 830 150 C900 190 960 205 1030 170 C1100 135 1150 150 1200 210 V400 Z' fill='black'/></svg>") bottom left / 50% 100% repeat-x;
+    animation: drift 220s linear infinite reverse;
+}
+
+/* ضباب يعبر أمام الجبال */
+.stApp::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 200%;
+    height: 62vh;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(60% 20% at 14% 78%, var(--mist), transparent 70%),
+        radial-gradient(50% 16% at 58% 64%, var(--mist), transparent 70%),
+        radial-gradient(55% 18% at 90% 86%, var(--mist), transparent 70%);
+    background-size: 50% 100%;
+    background-repeat: repeat-x;
+    animation: drift 150s linear infinite;
+}
+
+/* حبيبات ورق دقيقة فوق كل شيء: تمنع الخطوط في التدرج وتجعل السطح ملموساً */
+[data-testid="stMain"]::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: var(--grain);
+    mix-blend-mode: var(--grain-blend);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.4  0 0 0 0 0.4  0 0 0 0 0.4  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes twinkle { from { --sa: 0.45; } to { --sa: 1; } }
+
+@keyframes orbPath {
+    0%     { --ox: 8%;  --oy: 36%; --oa: 0; }
+    2%     { --ox: 10%; --oy: 34%; --oa: 0.95; }
+    12.2%  { --ox: 20%; --oy: 23.5%; --oa: 0.95; }
+    22.3%  { --ox: 30%; --oy: 16%; --oa: 0.95; }
+    32.5%  { --ox: 40%; --oy: 11.5%; --oa: 0.95; }
+    42.7%  { --ox: 50%; --oy: 10%; --oa: 0.95; }
+    52.8%  { --ox: 60%; --oy: 11.5%; --oa: 0.95; }
+    63%    { --ox: 70%; --oy: 16%; --oa: 0.95; }
+    73.1%  { --ox: 80%; --oy: 23.5%; --oa: 0.95; }
+    83.3%  { --ox: 90%; --oy: 34%; --oa: 0.9; }
+    97%    { --ox: 93%; --oy: 66%; --oa: 0.25; }
+    100%   { --ox: 94%; --oy: 72%; --oa: 0; }
+}
+
+/* =====================================================
+   ٤) الشريط الجانبي: لفافة ورق معلّقة بقضيبين
+   ===================================================== */
+
+[data-testid="stSidebarUserContent"] {
+    position: relative;
+    margin: 10px 14px 18px;
+    padding: 1.5rem 1rem 1.6rem;
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 6px 6px 18px 18px;
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+[data-testid="stSidebarUserContent"]::before,
+[data-testid="stSidebarUserContent"]::after {
+    content: "";
+    position: absolute;
+    left: -7px;
+    right: -7px;
+    height: 9px;
+    border-radius: 5px;
+    background: var(--rod);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+[data-testid="stSidebarUserContent"]::before { top: -5px; }
+[data-testid="stSidebarUserContent"]::after  { bottom: -5px; }
+
+.stApp [data-testid="stSidebar"] :is(p, label, li, span, small) { color: var(--text); }
+.stApp [data-testid="stSidebar"] [data-baseweb="radio"] > div:first-child { border-color: var(--line-strong); }
+
+.brand { display: flex; align-items: center; gap: 0.85rem; margin: 0.3rem 0 1.7rem; }
+
+/* شعار إنسو: دائرة حبر ترسم نفسها وتدور ببطء، وتكتمل عند اللمس */
+.brand > span {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    color: var(--text);
+    background: var(--solid);
+    border-radius: 50%;
+    font-family: var(--display);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.brand > span::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(from -40deg, transparent 0, var(--ink) 14deg, var(--ink) var(--sweep), transparent calc(var(--sweep) + 3deg));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+    transition: --sweep 1s cubic-bezier(0.3, 0.7, 0.2, 1);
+    animation: ensoDraw 2.4s cubic-bezier(0.3, 0.7, 0.2, 1) 3s backwards, spinSlow 120s linear infinite;
+}
+
+.brand:hover > span::before { --sweep: 360deg; }
+
+.stApp .brand strong {
+    display: block;
+    color: var(--text);
+    font-family: var(--display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.stApp .brand small { color: var(--muted); font-size: 0.75rem; }
+
+.nav-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1.4rem 0 0.5rem;
+    padding-inline-start: 0.4rem;
+    color: var(--faint);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.nav-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* القائمة: ضربة فرشاة تمرّ على العنصر */
+.stApp [class*="st-key-nav_"] button {
+    width: 100%;
+    min-height: 43px;
+    justify-content: flex-start;
+    padding: 0.5rem 0.8rem;
+    color: var(--muted);
+    background: linear-gradient(90deg, var(--wash) 88%, transparent) 0 0 / 0% 100% no-repeat;
+    border: none;
+    border-radius: 12px 16px 12px 16px;
+    box-shadow: none;
+    transition: background-size 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.35s ease;
+}
+
+.stApp [class*="st-key-nav_"] button > div { width: 100%; justify-content: flex-start; gap: 0.7rem; }
+.stApp [class*="st-key-nav_"] button p { color: var(--muted); font-size: 0.9rem; font-weight: 500; }
+
+.stApp [class*="st-key-nav_"] button:hover { color: var(--text); background-size: 100% 100%; }
+.stApp [class*="st-key-nav_"] button:hover p { color: var(--text); }
+
+.stApp [class*="st-key-nav_"] button[data-testid="stBaseButton-primary"] {
+    position: relative;
+    color: var(--text);
+    background: linear-gradient(90deg, var(--accent-soft) 88%, transparent) 0 0 / 100% 100% no-repeat;
+    box-shadow: none;
+}
+
+.stApp [class*="st-key-nav_"] button[data-testid="stBaseButton-primary"] p { color: var(--text); font-weight: 650; }
+
+/* ختم أحمر صغير يحدّد الصفحة الحالية */
+.stApp [class*="st-key-nav_"] button[data-testid="stBaseButton-primary"]::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 0.8rem;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    margin-top: -4.5px;
+    background: var(--seal);
+    border-radius: 2px;
+    rotate: -8deg;
+    animation: sealIn 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.tip {
+    margin-top: 1.6rem;
+    padding: 0.9rem 1rem;
+    color: var(--muted);
+    background: var(--wash);
+    border-inline-start: 3px solid var(--seal);
+    border-radius: 4px 14px 14px 4px;
+    font-size: 0.8rem;
+    line-height: 1.75;
+}
+
+/* =====================================================
+   ٥) الأزرار
+   ===================================================== */
+
+.stApp button {
+    min-height: 42px;
+    border-radius: 12px 15px 12px 15px;
+    transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.stApp [data-testid="stBaseButton-primary"],
+.stApp [data-testid="stBaseButton-primaryFormSubmit"] {
+    color: var(--btn-fg);
+    background: var(--btn-bg);
+    border: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+.stApp [data-testid="stBaseButton-primary"] p,
+.stApp [data-testid="stBaseButton-primaryFormSubmit"] p { color: var(--btn-fg); font-weight: 600; }
+
+.stApp [data-testid="stBaseButton-primary"]:hover,
+.stApp [data-testid="stBaseButton-primaryFormSubmit"]:hover {
+    background: var(--btn-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+.stApp [data-testid="stBaseButton-secondary"] {
+    color: var(--text);
+    background: var(--glass);
+    border: 1px solid var(--line-strong);
+    box-shadow: none;
+}
+
+.stApp [data-testid="stBaseButton-secondary"] p { color: var(--text); }
+.stApp [data-testid="stBaseButton-secondary"]:hover { background: var(--glass-strong); border-color: var(--text); }
+
+.stApp button:active { transform: scale(0.985); }
+.stApp button:disabled { opacity: 0.5; }
+
+/* =====================================================
+   ٦) الصفحة الرئيسية
+   ===================================================== */
+
+.welcome { padding: 2rem 0 1.4rem; text-align: center; }
+
+/* ختم أحمر */
+.pill {
+    display: inline-block;
+    padding: 0.3rem 0.85rem;
+    color: var(--seal);
+    background: var(--seal-soft);
+    border: 1.5px solid var(--seal);
+    border-radius: 4px;
+    rotate: -2deg;
+    font-family: var(--display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.stApp .welcome h1 {
+    margin: 1.1rem 0 0;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    -webkit-mask: linear-gradient(90deg, #000 33%, transparent 66%) 100% 0 / 300% 100% no-repeat;
+    mask: linear-gradient(90deg, #000 33%, transparent 66%) 100% 0 / 300% 100% no-repeat;
+    animation: paintH 1.8s cubic-bezier(0.3, 0.6, 0.2, 1) 3.1s both;
+}
+
+.stApp .welcome h1 em {
+    font-style: italic;
+    color: var(--seal);
+    padding: 0 0.08em;
+    background: linear-gradient(transparent 70%, color-mix(in srgb, var(--seal) 20%, transparent) 70% 94%, transparent 94%);
+}
+
+.stApp .welcome p { margin-top: 0.6rem; color: var(--muted); font-size: 1rem; }
+.stApp h5 { color: var(--text); font-size: 0.95rem; }
+.note { margin: 0.3rem 0 1.3rem; color: var(--muted); font-size: 0.82rem; }
+
+/* عنوان فصل: نقطة حبر وخط فرشاة يرسم نفسه */
+.section {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 2.3rem 0 1rem;
+    color: var(--muted);
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.section::before { content: ""; width: 9px; height: 9px; background: var(--seal); border-radius: 50% 40% 55% 45%; }
+
+.section::after {
+    content: "";
+    flex: 1;
+    height: 3px;
+    background: linear-gradient(90deg, var(--line-strong), transparent);
+    border-radius: 3px;
+    transform-origin: left center;
+    animation: drawLine 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+}
+
+/* =====================================================
+   ٧) منطقة الرفع والملفات الأخيرة
+   ===================================================== */
+
+.stApp .st-key-composer { padding: 0; background: transparent; border: none; box-shadow: none; }
+.stApp .st-key-composer [data-testid="stWidgetLabel"] { display: none; }
+
+.stApp .st-key-composer [data-testid="stFileUploaderDropzone"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    min-height: 180px;
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--text);
+    background: var(--glass);
+    border: 1.5px dashed var(--line-strong);
+    border-radius: 18px 26px 20px 28px / 26px 18px 28px 20px;
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.stApp .st-key-composer [data-testid="stFileUploaderDropzone"]:hover {
+    background: var(--glass-strong);
+    border-color: var(--seal);
+    box-shadow: var(--shadow), 0 0 0 6px var(--seal-soft);
+}
+
+.stApp [data-testid="stFileUploaderDropzone"] button { color: var(--btn-fg); background: var(--btn-bg); border: none; }
+.stApp [data-testid="stFileUploaderDropzone"] button p { color: var(--btn-fg); }
+.stApp [data-testid="stFileUploaderDropzone"] span { color: var(--muted); }
+.stApp [data-testid="stFileUploaderFile"] * { color: var(--text); }
+
+.stApp .st-key-composer [data-testid="stHorizontalBlock"] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+}
+
+.stApp .st-key-composer [data-testid="stColumn"] { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; }
+
+.stApp .st-key-composer [class*="st-key-chip_"] button {
+    width: auto;
+    padding: 0.4rem 0.95rem;
+    color: var(--muted);
+    background: var(--glass);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    box-shadow: none;
+}
+
+.stApp .st-key-composer [class*="st-key-chip_"] button p { color: var(--muted); }
+.stApp .st-key-composer [class*="st-key-chip_"] button:hover { color: var(--text); background: var(--glass-strong); border-color: var(--text); }
+.stApp .st-key-composer [class*="st-key-chip_"] button:hover p { color: var(--text); }
+
+.stApp [class*="st-key-recent_"] { margin-bottom: 0.5rem; }
+
+.stApp [class*="st-key-recent_"] button {
+    width: 100%;
+    min-height: 72px;
+    justify-content: flex-start;
+    padding: 0.8rem 1rem;
+    color: var(--text);
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-inline-start: 7px solid var(--text);
+    border-radius: 4px 16px 16px 4px;
+    box-shadow: none;
+}
+
+.stApp [class*="st-key-recent_"] button:hover {
+    background: var(--glass-strong);
+    border-color: var(--line-strong);
+    border-inline-start-color: var(--seal);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.stApp [class*="st-key-recent_"] button > div { width: 100%; min-width: 0; justify-content: flex-start; gap: 0.8rem; }
+
+.stApp [class*="st-key-recent_"] button p {
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+
+.stApp [class*="st-key-recent_"] button strong { color: var(--text); font-size: 0.93rem; }
+
+.stApp [class*="st-key-recent_"] button [data-testid="stIconMaterial"] {
+    padding: 0.55rem;
+    color: var(--text);
+    background: var(--wash);
+    border-radius: 50%;
+    font-size: 1.3rem;
+}
+
+/* =====================================================
+   ٨) أدوات الدراسة: لوحات ورق تتفتّح بالحبر عند اللمس
+      وتغيم البقية كأنها خلف الضباب
+   ===================================================== */
+
+.stApp .st-key-hub,
+.stApp .st-key-hub > [data-testid="stVerticalBlock"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+@media (min-width: 800px) {
+    .stApp .st-key-hub,
+    .stApp .st-key-hub > [data-testid="stVerticalBlock"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.stApp .st-key-hub [data-testid="stElementContainer"] { width: 100% !important; }
+.stApp .st-key-hub [class*="st-key-tool_"] div { width: 100%; }
+
+.st-key-tool_ask      { --tint: #4F8A72; }
+.st-key-tool_quiz     { --tint: #C08A4A; }
+.st-key-tool_cards    { --tint: #5F86A8; }
+.st-key-tool_video    { --tint: #8878B0; }
+.st-key-tool_3d       { --tint: #44958F; }
+.st-key-tool_summary  { --tint: #B0728F; }
+.st-key-tool_progress { --tint: #67A06C; }
+.st-key-tool_talk     { --tint: #4E98B2; }
+.st-key-tool_map      { --tint: #85A260; }
+.st-key-tool_plan     { --tint: #C08A4A; }
+.st-key-tool_export   { --tint: #6F8FB0; }
+
+.stApp .st-key-hub [class*="st-key-tool_"] { transition: opacity 0.6s ease, filter 0.6s ease; }
+
+.stApp .st-key-hub:has(button:hover) [class*="st-key-tool_"]:not(:hover) {
+    opacity: 0.55;
+    filter: blur(1.4px) saturate(0.6);
+}
+
+.stApp .st-key-hub [class*="st-key-tool_"] button {
+    width: 100%;
+    min-height: 142px;
+    padding: 1.05rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: start;
+    background:
+        radial-gradient(circle farthest-corner at 50% 118%,
+            color-mix(in srgb, var(--tint) 30%, transparent) 0,
+            color-mix(in srgb, var(--tint) 16%, transparent) var(--bl),
+            transparent calc(var(--bl) + 30%)),
+        var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 16px 22px 14px 24px / 22px 14px 24px 16px;
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: --bl 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+}
+
+.stApp .st-key-hub [class*="st-key-tool_"] button:hover {
+    --bl: 62%;
+    border-color: color-mix(in srgb, var(--tint) 50%, transparent);
+    transform: translateY(-3px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 16px 40px color-mix(in srgb, var(--tint) 22%, transparent);
+}
+
+.stApp .st-key-hub [class*="st-key-tool_"] button > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.6rem;
+}
+
+.stApp .st-key-hub [class*="st-key-tool_"] button [data-testid="stIconMaterial"] {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    min-width: 46px;
+    height: 46px;
+    color: color-mix(in srgb, var(--tint) 75%, var(--text));
+    background: color-mix(in srgb, var(--tint) 16%, transparent);
+    border-radius: 58% 42% 52% 48% / 48% 56% 44% 52%;
+    font-size: 24px !important;
+    transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1), border-radius 0.9s ease;
+}
+
+.stApp .st-key-hub [class*="st-key-tool_"] button:hover [data-testid="stIconMaterial"] {
+    transform: rotate(-8deg) scale(1.1);
+    border-radius: 44% 56% 46% 54% / 56% 44% 56% 44%;
+}
+
+.stApp .st-key-hub [class*="st-key-tool_"] button p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    text-align: start;
+}
+
+.stApp .st-key-hub [class*="st-key-tool_"] button strong { color: var(--text); font-family: var(--display); font-size: 1.02rem; font-weight: 600; }
+
+/* =====================================================
+   ٩) رؤوس الصفحات
+   ===================================================== */
+
+.file-head, .tool-title { display: flex; align-items: center; gap: 1rem; margin: 0.5rem 0 1.1rem; }
+
+.file-head > b, .tool-title > b {
+    display: grid;
+    place-items: center;
+    flex: 0 0 52px;
+    height: 52px;
+    color: var(--text);
+    background: var(--wash);
+    border-radius: 58% 42% 52% 48% / 48% 56% 44% 52%;
+    font-size: 1.5rem;
+}
+
+.file-head h2, .tool-title h2 {
+    margin: 0 !important;
+    padding: 0 !important;
+    color: var(--text);
+    font-size: 1.4rem !important;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.file-head p { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.35rem 0 0; }
+
+.file-head p span {
+    padding: 0.15rem 0.7rem;
+    color: var(--muted);
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.73rem;
+}
+
+.tool-title small { color: var(--muted); }
+
+.stApp [class*="st-key-back_"] button {
+    min-height: 36px;
+    padding: 0.3rem 0.95rem;
+    color: var(--muted);
+    background: var(--glass);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    box-shadow: none;
+}
+
+.stApp [class*="st-key-back_"] button p { color: var(--muted); }
+.stApp [class*="st-key-back_"] button:hover { color: var(--text); border-color: var(--text); background: var(--glass-strong); }
+.stApp [class*="st-key-back_"] button:hover p { color: var(--text); }
+
+/* =====================================================
+   ١٠) المحادثة: ردود «تُرسم» على الورق، وقراءة مريحة
+   ===================================================== */
+
+[data-testid="stChatMessage"] {
+    padding: 1rem 1.25rem;
+    color: var(--text);
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-inline-start: 4px solid var(--text);
+    border-radius: 4px 20px 20px 4px;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    -webkit-mask: linear-gradient(180deg, #000 33%, transparent 66%) 0 0 / 100% 300% no-repeat;
+    mask: linear-gradient(180deg, #000 33%, transparent 66%) 0 0 / 100% 300% no-repeat;
+    animation: paint 1.5s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+}
+
+[data-testid="stChatMessage"] :is(p, li) {
+    color: var(--text);
+    font-family: var(--read);
+    font-size: 1.03rem;
+    line-height: 1.95;
+    unicode-bidi: plaintext;
+    text-align: start;
+}
+
+[data-testid="stChatMessage"] :is(h1, h2, h3, h4) { color: var(--text); }
+
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+    background: var(--seal-soft);
+    border-color: transparent;
+    border-inline-start-color: var(--seal);
+}
+
+[data-testid="stChatMessage"] strong {
+    padding: 0 0.15em;
+    background: linear-gradient(transparent 62%, color-mix(in srgb, var(--gold) 45%, transparent) 62% 92%, transparent 92%);
+    border-radius: 2px;
+}
+
+[data-testid="stChatMessage"] em { color: var(--seal); }
+[data-testid="stChatMessage"] a { color: var(--accent); }
+
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div,
+[data-testid="stBottomBlockContainer"] {
+    background: linear-gradient(to top, var(--paper-0) 55%, transparent) !important;
+}
+
+[data-testid="stChatInput"] {
+    overflow: hidden;
+    background: var(--glass-strong);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px 22px 22px 22px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+[data-testid="stChatInput"]:focus-within { border-color: var(--text); box-shadow: var(--shadow), 0 0 0 5px var(--wash); }
+
+[data-testid="stChatInput"] div,
+[data-testid="stChatInput"] textarea {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--text) !important;
+}
+
+[data-testid="stChatInput"] textarea::placeholder { color: var(--faint) !important; }
+
+.stApp [class*="st-key-suggest_"] button {
+    width: 100%;
+    justify-content: flex-start;
+    color: var(--text);
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 4px 16px 16px 4px;
+    box-shadow: none;
+}
+
+.stApp [class*="st-key-suggest_"] button p { color: var(--text); }
+.stApp [class*="st-key-suggest_"] button:hover { background: var(--glass-strong); border-color: var(--text); }
+
+/* =====================================================
+   ١١) النماذج والحقول
+   ===================================================== */
+
+.stApp :is([data-testid="stForm"], [data-testid="stExpander"] details, [data-testid="stMetric"],
+           [class*="st-key-quiz_area"], [class*="st-key-res_"], .st-key-plan_today) {
+    position: relative;
+    color: var(--text);
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 6px 20px 20px 20px;
+    box-shadow: none;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.stApp :is([data-testid="stForm"], [data-testid="stExpander"] details, [class*="st-key-quiz_area"],
+           [class*="st-key-res_"], .st-key-plan_today) { padding: 1rem; }
+
+.stApp :is([data-testid="stForm"], [data-testid="stExpander"] details, [data-testid="stMetric"],
+           [class*="st-key-quiz_area"], [class*="st-key-res_"], .st-key-plan_today) :is(p, li, label, strong, small, span) {
+    color: var(--text);
+}
+
+.stApp :is([data-testid="stForm"], [data-testid="stExpander"] details, [class*="st-key-quiz_area"],
+           [class*="st-key-res_"], .st-key-plan_today) :is(h1, h2, h3, h4) { color: var(--text); }
+
+.stApp .st-key-plan_today { margin: 0.6rem 0 1rem; }
+
+.stApp input, .stApp textarea { color: var(--text); background: var(--solid); }
+.stApp input::placeholder, .stApp textarea::placeholder { color: var(--faint); }
+.stApp [data-baseweb="input"], .stApp [data-baseweb="textarea"] { border-radius: 12px; }
+
+.stApp [data-baseweb="select"] > div {
+    color: var(--text);
+    background: var(--solid);
+    border-color: var(--line-strong);
+    border-radius: 12px;
+}
+
+.stApp [data-baseweb="select"] :is(div, span, input) { color: var(--text); }
+.stApp [data-baseweb="select"] svg { fill: var(--muted); }
+.stApp [data-baseweb="input"]:focus-within, .stApp [data-baseweb="select"] > div:focus-within { border-color: var(--text); }
+
+[data-baseweb="popover"], [data-baseweb="popover"] ul, [data-baseweb="popover"] li, [role="listbox"] {
+    background: var(--solid) !important;
+    color: var(--text);
+}
+
+[data-baseweb="popover"] :is(li, span, div, p), [data-testid="stToast"], [data-testid="stToast"] * { color: var(--text); }
+[role="option"]:hover, [role="option"][aria-selected="true"] { background: var(--wash) !important; }
+
+.stApp [data-testid="stSlider"] :is([data-testid="stSliderThumbValue"], [data-testid="stTickBarMin"], [data-testid="stTickBarMax"]) { color: var(--text); }
+
+.st-key-mode [role="radiogroup"] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+
+.st-key-mode label { margin: 0; padding: 0.35rem 1rem; border-radius: 999px; cursor: pointer; transition: background 0.35s ease; }
+.st-key-mode label > div:first-child { display: none; }
+.st-key-mode label:has(input:checked) { background: var(--solid); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.14); }
+.st-key-mode label:has(input:checked) p { color: var(--text); font-weight: 650; }
+
+/* =====================================================
+   ١٢) المراجعة والاختبار والتقدم
+   ===================================================== */
+
+/* البطاقة المرجعية: لفافة معلّقة بقضيبين تنفرد عند ظهورها */
+.flashcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 240px;
+    margin: 1.8rem 0 1.6rem;
+    padding: 2.6rem 2rem;
+    text-align: center;
+    color: var(--text);
+    background:
+        linear-gradient(90deg, transparent 18px, var(--line) 18px 19px, transparent 19px),
+        var(--solid);
+    border-inline: 1px solid var(--line);
+    border-radius: 2px;
+    box-shadow: var(--shadow);
+    animation: unroll 1.2s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+
+.flashcard::before,
+.flashcard::after {
+    content: "";
+    position: absolute;
+    left: -12px;
+    right: -12px;
+    height: 13px;
+    border-radius: 7px;
+    background: var(--rod);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.28);
+}
+
+.flashcard::before { top: -9px; }
+.flashcard::after  { bottom: -9px; }
+
+.flashcard.back { background: linear-gradient(var(--seal-soft), var(--seal-soft)), var(--solid); }
+
+.flashcard span { color: var(--seal); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; }
+
+.stApp .flashcard p {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--read);
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.85;
+}
+
+/* خيارات الاختبار: يسري الحبر داخلها عند اللمس */
+.stApp [class*="st-key-q_"] [role="radiogroup"] label {
+    padding: 0.7rem 1rem;
+    background: linear-gradient(90deg, var(--wash), var(--wash)) 0 0 / 0% 100% no-repeat, var(--solid);
+    border: 1px solid var(--line);
+    border-radius: 4px 16px 16px 4px;
+    cursor: pointer;
+    transition: background-size 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease;
+}
+
+.stApp [class*="st-key-q_"] [role="radiogroup"] label:hover { background-size: 100% 100%; border-color: var(--line-strong); }
+
+.stApp [class*="st-key-q_"] [role="radiogroup"] label:has(input:checked) {
+    background-size: 100% 100%;
+    border-color: var(--text);
+    border-inline-start: 6px solid var(--seal);
+}
+
+/* الإجابات: ختم أحمر يُطبع عند ظهور النتيجة */
+.stApp [class*="st-key-res_ok"] { border-inline-start: 5px solid var(--ok) !important; }
+.stApp [class*="st-key-res_no"] { border-inline-start: 5px solid var(--warn) !important; }
+
+.stApp [class*="st-key-res_ok"]::after,
+.stApp [class*="st-key-res_no"]::after {
+    position: absolute;
+    top: 0.7rem;
+    inset-inline-end: 0.9rem;
+    padding: 0.1rem 0.6rem;
+    border: 2px solid currentColor;
+    border-radius: 4px;
+    rotate: -8deg;
+    font-family: "Aref Ruqaa", var(--display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    pointer-events: none;
+    animation: stamp 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 0.35s both;
+}
+
+.stApp [class*="st-key-res_ok"]::after { content: "أحسنت"; color: var(--seal); }
+.stApp [class*="st-key-res_no"]::after { content: "تأمّل"; color: var(--warn); }
+
+.stApp [data-testid="stMetric"] { padding: 0.9rem 1.1rem; }
+.stApp [data-testid="stMetricValue"] { color: var(--text); font-family: var(--display); font-weight: 600; }
+.stApp [data-testid="stMetricLabel"] p { color: var(--muted); }
+
+/* شريط التقدم: ضربة فرشاة جافة */
+.stApp [data-testid="stProgress"] [role="progressbar"] { background: var(--wash) !important; border-radius: 999px; }
+
+.stApp [data-testid="stProgress"] [role="progressbar"] > div,
+.stApp [data-testid="stProgress"] > div > div > div {
+    background-image: linear-gradient(90deg, color-mix(in srgb, var(--text) 70%, transparent), var(--text)) !important;
+    border-radius: 999px 40px 40px 999px;
+    -webkit-mask: repeating-linear-gradient(0deg, #000 0 2px, rgba(0, 0, 0, 0.62) 2px 3px, #000 3px 5px);
+    mask: repeating-linear-gradient(0deg, #000 0 2px, rgba(0, 0, 0, 0.62) 2px 3px, #000 3px 5px);
+    transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.stApp [data-testid="stAlertContainer"] {
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 4px 16px 16px 4px;
+    background: var(--glass-strong) !important;
+}
+
+.stApp [data-testid="stAlertContainer"] :is(p, li, strong, span, div, svg) { color: var(--text) !important; }
+
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"])    { background: color-mix(in srgb, var(--info) 14%, var(--solid)) !important; border-inline-start: 5px solid var(--info); }
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) { background: color-mix(in srgb, var(--ok) 14%, var(--solid)) !important;   border-inline-start: 5px solid var(--ok); }
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) { background: color-mix(in srgb, var(--warn) 16%, var(--solid)) !important; border-inline-start: 5px solid var(--warn); }
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"])   { background: color-mix(in srgb, var(--err) 14%, var(--solid)) !important;  border-inline-start: 5px solid var(--err); }
+
+[data-testid="stAudioInput"] { border-radius: 18px; }
+
+/* =====================================================
+   ١٣) «همس»: عند الكتابة يهدأ كل شيء ويبقى المحتوى وحده
+   ===================================================== */
+
+[data-testid="stSidebar"] { transition: opacity 0.9s ease, filter 0.9s ease; }
+[data-testid="stAppViewContainer"]::before,
+[data-testid="stAppViewContainer"]::after { transition: opacity 1.2s ease; }
+
+.stApp:has(:is([data-testid="stChatInput"] textarea, [data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea):focus) [data-testid="stSidebar"] {
+    opacity: 0.3;
+    filter: blur(1.5px) saturate(0.6);
+}
+
+.stApp:has(:is([data-testid="stChatInput"] textarea, [data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea):focus) [data-testid="stSidebar"]:hover {
+    opacity: 1;
+    filter: none;
+}
+
+.stApp:has(:is([data-testid="stChatInput"] textarea, [data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea):focus) [data-testid="stAppViewContainer"]::before,
+.stApp:has(:is([data-testid="stChatInput"] textarea, [data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea):focus) [data-testid="stAppViewContainer"]::after {
+    opacity: 0.3;
+}
+
+/* =====================================================
+   ١٤) الحركات
+   ===================================================== */
+
+@keyframes fadeUp  { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes popIn   { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+
+@keyframes paint  { from { -webkit-mask-position: 0 100%; mask-position: 0 100%; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@keyframes paintH { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+
+@keyframes drawLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes ensoDraw { from { --sweep: 0deg; } }
+@keyframes sealIn   { from { opacity: 0; scale: 2.2; } to { opacity: 1; scale: 1; } }
+@keyframes stamp    { 0% { opacity: 0; scale: 2.4; } 60% { opacity: 1; scale: 0.92; } 100% { opacity: 0.92; scale: 1; } }
+
+@keyframes unroll {
+    from { clip-path: inset(-20px -20px calc(100% - 4px) -20px); opacity: 0.4; }
+    to   { clip-path: inset(-20px -20px -20px -20px); opacity: 1; }
+}
+
+.stApp .welcome, .stApp .file-head, .stApp .tool-title { animation: fadeUp 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 3s backwards; }
+.stApp [data-testid="stMetric"] { animation: fadeUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.stApp [class*="st-key-nav_"] { animation: slideIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.stApp .st-key-hub [class*="st-key-tool_"] { animation: popIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+.st-key-nav_home      { animation-delay: 3.0s !important; }
+.st-key-nav_documents { animation-delay: 3.08s !important; }
+.st-key-nav_explore   { animation-delay: 3.16s !important; }
+.st-key-nav_progress  { animation-delay: 3.24s !important; }
+.st-key-nav_history   { animation-delay: 3.32s !important; }
+.st-key-nav_settings  { animation-delay: 3.4s !important; }
+.st-key-nav_help      { animation-delay: 3.48s !important; }
+
+.st-key-tool_ask      { animation-delay: 3.2s !important; }
+.st-key-tool_quiz     { animation-delay: 3.28s !important; }
+.st-key-tool_cards    { animation-delay: 3.36s !important; }
+.st-key-tool_video    { animation-delay: 3.44s !important; }
+.st-key-tool_talk     { animation-delay: 3.52s !important; }
+.st-key-tool_map      { animation-delay: 3.6s !important; }
+.st-key-tool_plan     { animation-delay: 3.68s !important; }
+.st-key-tool_3d       { animation-delay: 3.76s !important; }
+.st-key-tool_summary  { animation-delay: 3.84s !important; }
+.st-key-tool_export   { animation-delay: 3.92s !important; }
+.st-key-tool_progress { animation-delay: 4s !important; }
+
+/* =====================================================
+   ١٥) الافتتاحية: قطرة حبر تسقط ثم تتفتّح الصفحة (3.6 ثانية)
+   ===================================================== */
+
+html::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 999998;
+    pointer-events: none;
+    background: var(--paper-0);
+    -webkit-mask: radial-gradient(circle at 50% 46%, transparent var(--bloom), #000 calc(var(--bloom) + var(--feather)));
+    mask: radial-gradient(circle at 50% 46%, transparent var(--bloom), #000 calc(var(--bloom) + var(--feather)));
+    animation: bloom 3.6s cubic-bezier(0.55, 0.05, 0.25, 1) 0.05s both;
+}
+
+@keyframes bloom {
+    0%, 30% { --bloom: 0vmax;  --feather: 0vmin;  opacity: 1; }
+    99%     { --bloom: 95vmax; --feather: 20vmin; opacity: 1; }
+    100%    { --bloom: 95vmax; --feather: 20vmin; opacity: 0; visibility: hidden; }
+}
+
+html::after {
+    content: "Scolary";
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 8vh;
+    color: color-mix(in srgb, var(--ink) calc(var(--ta) * 100%), transparent);
+    text-shadow: 0 0 calc((1 - var(--ta)) * 22px) var(--ink);
+    font-family: "Fraunces", "Aref Ruqaa", serif;
+    font-size: clamp(2.8rem, 11vw, 5.4rem);
+    font-weight: 600;
+    font-style: italic;
+    background:
+        radial-gradient(circle at 50% var(--dy), var(--ink) 0 1.1vmin, transparent 1.3vmin),
+        radial-gradient(circle at 50% 46%, transparent 0 var(--r), color-mix(in srgb, var(--ink) 38%, transparent) var(--r) calc(var(--r) + 2px), transparent calc(var(--r) + 3px));
+    animation:
+        dropFall 3.6s linear 0.05s both,
+        ringOut 3.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.05s both,
+        titleIn 3.6s ease 0.05s both,
+        introOut 3.6s linear 0.05s both;
+}
+
+@keyframes dropFall {
+    0%     { --dy: -8%;  animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6); }
+    14%    { --dy: 46%; }
+    14.1%  { --dy: 300%; }
+    100%   { --dy: 300%; }
+}
+
+@keyframes ringOut {
+    0%, 14% { --r: 0vmin; }
+    60%     { --r: 48vmin; }
+    100%    { --r: 48vmin; }
+}
+
+@keyframes titleIn {
+    0%, 15% { --ta: 0; letter-spacing: 0.3em; }
+    38%     { --ta: 1; letter-spacing: -0.02em; }
+    100%    { --ta: 1; letter-spacing: -0.02em; }
+}
+
+@keyframes introOut {
+    0%, 58% { opacity: 1; }
+    80%     { opacity: 0; }
+    100%    { opacity: 0; visibility: hidden; }
+}
+
+/* =====================================================
+   ١٦) التنقّل بين الصفحات: ضربة حبر ناعمة تمرّ على الشاشة
+       تستخدم العنصر .turn-sheet الموجود في كودك كما هو
+   ===================================================== */
+
+.stApp :is([data-testid="stElementContainer"], .element-container):has(.turn-sheet),
+.stApp [data-testid="stMarkdownContainer"]:has(.turn-sheet) { display: contents; }
+
+.stApp .turn-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    background:
+        linear-gradient(100deg,
+            transparent 22%,
+            color-mix(in srgb, var(--ink) 14%, transparent) 38%,
+            color-mix(in srgb, var(--paper-0) 82%, transparent) 50%,
+            color-mix(in srgb, var(--ink) 9%, transparent) 62%,
+            transparent 78%) -30% 0 / 260% 100% no-repeat;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+}
+
+@keyframes inkSweep0 {
+    0%   { opacity: 0; background-position: -30% 0; }
+    12%  { opacity: 1; }
+    88%  { opacity: 1; }
+    100% { opacity: 0; background-position: 130% 0; }
+}
+
+@keyframes inkSweep1 {
+    0%   { opacity: 0; background-position: -30% 0; }
+    12%  { opacity: 1; }
+    88%  { opacity: 1; }
+    100% { opacity: 0; background-position: 130% 0; }
+}
+
+.stApp .turn-sheet.t0 { animation: inkSweep0 0.95s cubic-bezier(0.45, 0.05, 0.3, 1) both; }
+.stApp .turn-sheet.t1 { animation: inkSweep1 0.95s cubic-bezier(0.45, 0.05, 0.3, 1) both; }
+
+/* =====================================================
+   ١٧) دائرة التنفّس: توجّه نَفَسك ببطء (شهيق ٤ث، حبس ٢ث، زفير ٨ث)
+       لحذفها احذف القسم ١٧ كله.
+   ===================================================== */
+
+body::after {
+    content: "";
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 30px;
+    height: 30px;
+    z-index: 5;
+    pointer-events: none;
+    border: 1.5px solid color-mix(in srgb, var(--ink) 45%, transparent);
+    border-radius: 50%;
+    box-shadow: 0 0 18px color-mix(in srgb, var(--ink) 12%, transparent);
+    opacity: 0.55;
+    animation: breathGuide 14s ease-in-out infinite;
+}
+
+@keyframes breathGuide {
+    0%, 100% { transform: scale(0.65); }
+    29%      { transform: scale(1.7); }
+    43%      { transform: scale(1.7); }
+}
+
+/* =====================================================
+   ١٨) الجوال
+   ===================================================== */
+
+@media (max-width: 768px) {
+    [data-testid="stMainBlockContainer"] { padding: 3.4rem 1rem 5rem; }
+    .welcome { padding: 1rem 0 1rem; }
+    .stApp .welcome h1 { font-size: 1.9rem; }
+    .stApp .st-key-hub, .stApp .st-key-hub > [data-testid="stVerticalBlock"] { gap: 10px; }
+    .stApp .st-key-hub [class*="st-key-tool_"] button { min-height: 130px; padding: 0.85rem; }
+    .stApp .st-key-hub [class*="st-key-tool_"] button [data-testid="stIconMaterial"] { width: 40px; min-width: 40px; height: 40px; font-size: 21px !important; }
+    .file-head, .tool-title { gap: 0.7rem; }
+    .file-head > b, .tool-title > b { flex-basis: 44px; height: 44px; font-size: 1.3rem; }
+    .flashcard { padding: 2.2rem 1.2rem; }
+    body::after { display: none; }
+}
+
+@media (max-width: 380px) {
+    .stApp .st-key-hub, .stApp .st-key-hub > [data-testid="stVerticalBlock"] { grid-template-columns: 1fr; }
+}
+
+/* =====================================================
+   ١٩) من يفضّل حركة أقل: ثبات تام
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html::before, html::after, body::after, .stApp .turn-sheet { display: none !important; }
+
+    .stApp *, .stApp *::before, .stApp *::after,
+    .stApp::before, .stApp::after,
+    [data-testid="stAppViewContainer"]::before,
+    [data-testid="stAppViewContainer"]::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    [data-testid="stChatMessage"], .stApp .welcome h1 { -webkit-mask: none; mask: none; }
+}
+
+
+/* =====================================================
+   ٢٠) التباين وسهولة القراءة: تسجيل الدخول والحقول والتسميات
+       القاعدة: لون الخط لا يكون أبداً قريباً من لون الصندوق الذي يحتويه.
+       تعمل في الوضعين لأنها تستخدم المتغيرات (نص داكن على فاتح، وفاتح على داكن).
+   ===================================================== */
+
+/* صناديق الإدخال: خلفية واضحة وحدّ مرئي */
+.stApp :is([data-baseweb="input"], [data-baseweb="textarea"], [data-baseweb="select"] > div) {
+    background-color: var(--solid) !important;
+    border: 1px solid var(--line-strong) !important;
+    border-radius: 12px !important;
+}
+
+.stApp [data-baseweb="base-input"] { background: transparent !important; border: none !important; }
+
+.stApp :is([data-baseweb="input"], [data-baseweb="textarea"], [data-baseweb="select"] > div):focus-within {
+    border-color: var(--text) !important;
+    box-shadow: 0 0 0 4px var(--wash) !important;
+}
+
+/* النص المكتوب داخل الحقول */
+.stApp :is(input, textarea) {
+    color: var(--text) !important;
+    -webkit-text-fill-color: var(--text) !important;
+    caret-color: var(--seal);
+    background: transparent !important;
+}
+
+/* النص الإرشادي (placeholder): أخفّ من النص لكنه مقروء */
+.stApp :is(input, textarea)::placeholder {
+    color: var(--faint) !important;
+    -webkit-text-fill-color: var(--faint) !important;
+    opacity: 1 !important;
+}
+
+.stApp :is(input, textarea):disabled {
+    color: var(--muted) !important;
+    -webkit-text-fill-color: var(--muted) !important;
+    opacity: 1;
+}
+
+/* الملء التلقائي للمتصفح (البريد وكلمة السر): بدون لون أصفر أو أزرق وبنص واضح */
+.stApp input:-webkit-autofill,
+.stApp input:-webkit-autofill:hover,
+.stApp input:-webkit-autofill:focus,
+.stApp input:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--text) !important;
+    caret-color: var(--text);
+    -webkit-box-shadow: 0 0 0 1000px var(--solid) inset !important;
+    box-shadow: 0 0 0 1000px var(--solid) inset !important;
+    transition: background-color 9999s ease-out 0s;
+}
+
+/* زر إظهار كلمة السر وأيقونات الحقول */
+.stApp :is([data-baseweb="input"], [data-baseweb="textarea"]) button {
+    color: var(--muted) !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.stApp :is([data-baseweb="input"], [data-baseweb="textarea"]) button:hover { color: var(--text) !important; }
+.stApp :is([data-baseweb="input"], [data-baseweb="select"]) svg { fill: currentColor; color: var(--muted); }
+
+/* التسميات فوق الحقول: أوضح من النص الثانوي */
+.stApp [data-testid="stWidgetLabel"] :is(p, span, label),
+.stApp :is([data-testid="stCheckbox"], [data-testid="stRadio"], [data-testid="stToggle"]) :is(p, span, label) {
+    color: var(--text) !important;
+}
+
+.stApp [data-testid="stWidgetLabel"] p { font-weight: 600; }
+
+/* نص المساعدة تحت الحقل مثل «اضغط Enter» */
+.stApp [data-testid="InputInstructions"],
+.stApp [data-testid="InputInstructions"] * { color: var(--muted) !important; }
+
+/* النص داخل القوائم المنسدلة والوسوم */
+.stApp [data-baseweb="select"] :is(div, span, input) { color: var(--text) !important; -webkit-text-fill-color: var(--text); }
+[data-baseweb="menu"] :is(li, span, div), [role="option"] { color: var(--text) !important; }
+
+.stApp [data-baseweb="tag"] { background: var(--accent) !important; }
+.stApp [data-baseweb="tag"] * { color: var(--btn-fg) !important; fill: var(--btn-fg) !important; }
+
+/* التبويبات (مثل تبويب تسجيل الدخول / إنشاء حساب) */
+.stApp [data-baseweb="tab"] { color: var(--muted) !important; }
+.stApp [data-baseweb="tab"] p { color: inherit !important; }
+.stApp [data-baseweb="tab"][aria-selected="true"] { color: var(--text) !important; }
+.stApp [data-baseweb="tab-highlight"] { background: var(--seal) !important; }
+.stApp [data-baseweb="tab-border"] { background: var(--line) !important; }
+
+/* التلميحات والعناوين القابلة للطي والانتظار */
+[data-testid="stTooltipContent"],
+[data-testid="stTooltipContent"] * { color: var(--text) !important; }
+[data-testid="stTooltipContent"] { background: var(--solid-2) !important; border: 1px solid var(--line); }
+.stApp [data-testid="stExpander"] summary :is(p, span) { color: var(--text) !important; }
+.stApp [data-testid="stSpinner"] * { color: var(--muted) !important; }
+
+/* الأزرار المعطّلة تبقى مقروءة */
+.stApp button:disabled { opacity: 0.6; }
+.stApp button:disabled p { color: var(--muted) !important; }
+
+/* عناوين الأقسام الجانبية صارت أوضح */
+.stApp .nav-head { color: var(--muted); }
+
+/* الوضع الفاتح: أيقونات الأدوات والوسوم أغمق قليلاً لتبرز على خلفياتها */
+@media (prefers-color-scheme: light) {
+    .stApp .st-key-hub [class*="st-key-tool_"] button [data-testid="stIconMaterial"] {
+        color: color-mix(in srgb, var(--tint) 50%, var(--text));
+        background: color-mix(in srgb, var(--tint) 20%, var(--solid));
+    }
+
+    .pill { background: color-mix(in srgb, var(--seal) 10%, var(--solid)); }
+    .file-head p span { color: var(--text); background: var(--solid-2); }
+    .stApp .st-key-composer [class*="st-key-chip_"] button { background: var(--solid); }
+}
+
+
+/* =====================================================
+   ٢١) المختبر (scolary_labs.py): رسائل الماضي وبطاقات الملاحظة
+   ===================================================== */
+
+/* ظرف الرسالة المختومة */
+.envelope {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0.4rem 0;
+    padding: 0.8rem 1rem;
+    color: var(--text);
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-inline-start: 5px solid var(--seal);
+    border-radius: 4px 16px 16px 4px;
+}
+
+/* بطاقة ملاحظة محايدة (حكم المناظرة، تقييم الشرح، إجابات الاختبار القبلي) */
+.stApp [class*="st-key-note_"] {
+    margin: 0.6rem 0;
+    padding: 1rem 1.2rem;
+    color: var(--text);
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-inline-start: 5px solid var(--text);
+    border-radius: 4px 18px 18px 4px;
+}
+
+.stApp [class*="st-key-note_"] :is(p, li, strong, span) { color: var(--text); }
+
+/* خيارات الأسئلة تأخذ عرض الشاشة وتسهل اللمس على الجوال */
+.stApp [data-testid="stRadio"] label { align-items: flex-start; }
+
+/* بطاقة المختبر في شبكة الأدوات */
+.st-key-tool_labs { --tint: #B07A8A; }
+.st-key-tool_labs { animation-delay: 4.08s !important; }
